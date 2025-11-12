@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AstroGuide - Astrology Services</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to bottom, #1b1b3a, #2ab6ff);
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+            text-align: center;
+            font-size: 2.5em;
+            font-weight: bold;
+            letter-spacing: 3px;
+            font-family: 'Georgia', serif;
+            text-shadow: 0 0 10px #2ab6ff;
+        }
+
+        nav {
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            padding: 10px 0;
+        }
+
+        nav a {
+            color: #2ab6ff;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .hero {
+            background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2em;
+            font-weight: 700;
+            text-shadow: 0 0 15px #000;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 15px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: #2ab6ff;
+            border-bottom: 2px solid #2ab6ff;
+            padding-bottom: 8px;
+        }
+
+        section {
+            margin-bottom: 30px;
+        }
+
+        .services {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .service {
+            background: #2ab6ff;
+            color: #000;
+            border-radius: 8px;
+            padding: 20px;
+            width: 28%;
+            box-sizing: border-box;
+            margin-bottom: 20px;
+            font-weight: 600;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            background: rgba(0, 0, 0, 0.7);
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            .service {
+                width: 48%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .service {
+                width: 100%;
+            }
+
+            nav {
+                flex-direction: column;
+            }
+
+            nav a {
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>AstroGuide</header>
+    <nav>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#horoscopes">Horoscopes</a>
+        <a href="#contact">Contact</a>
+    </nav>
+    <div class="hero">
+        Discover Your Cosmic Path
+    </div>
+    <main>
+        <section id="about">
+            <h2>About AstroGuide</h2>
+            <p>AstroGuide is your trusted astrology website offering personalized horoscopes, birth chart readings, and
+                cosmic insights to help you navigate life’s journey with confidence and clarity.</p>
+        </section>
+        <section id="services">
+            <h2>Our Services</h2>
+            <div class="services">
+                <div class="service">
+                    <h3>Personal Horoscope</h3>
+                    <p>Daily, weekly, and monthly horoscopes tailored to your zodiac sign to guide your decisions and
+                        mindset.</p>
+                </div>
+                <div class="service">
+                    <h3>Birth Chart Analysis</h3>
+                    <p>In-depth natal chart readings that unveil your personality, potential, and life challenges.</p>
+                </div>
+                <div class="service">
+                    <h3>Compatibility Reports</h3>
+                    <p>Love and relationship compatibility based on astrology to foster deeper understanding and
+                        harmony.</p>
+                </div>
+            </div>
+        </section>
+        <section id="horoscopes">
+            <h2>Choose Your Zodiac Sign</h2>
+            <p>Select your zodiac sign to read your daily horoscope and gain insight into the stars’ influence for the
+                day.</p>
+            <!-- Zodiac sign icons or links could be added here -->
+        </section>
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <p>Interested in a personal reading? Reach out at <a href="mailto:info@astroguide.com"
+                    style="color:#2ab6ff;">info@astroguide.com</a> or fill out our <a href="#"
+                    style="color:#2ab6ff;">contact form</a>.</p>
+        </section>
+    </main>
+    <footer>
+        &copy; 2025 AstroGuide. All rights reserved.
+    </footer>
+</body>
+
+</html>

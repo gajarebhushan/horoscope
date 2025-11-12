@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Celestia — Astrology & Horoscopes</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f1724;
+            /* dark navy */
+            --card: #0b1320;
+            /* card */
+            --accent: #9b7cff;
+            /* violet */
+            --muted: #9aa5b1;
+            --glass: rgba(255, 255, 255, 0.04);
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, system-ui, Arial;
+            background: linear-gradient(180deg, var(--bg), #071027 80%);
+            color: #e6eef8;
+            line-height: 1.4
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 36px auto;
+            padding: 0 20px
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0
+        }
+
+        .brand {
+            display: flex;
+            gap: 12px;
+            align-items: center
+        }
+
+        .logo {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent), #ffb86b);
+            box-shadow: 0 6px 18px rgba(155, 124, 255, 0.18)
+        }
+
+        .logo svg {
+            width: 34px;
+            height: 34px
+        }
+
+        h1.brand-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            margin: 0;
+            font-size: 20px
+        }
+
+        .nav {
+            display: flex;
+            gap: 18px;
+            align-items: center
+        }
+
+        .nav a {
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 600
+        }
+
+        .cta {
+            background: linear-gradient(90deg, var(--accent), #ffb86b);
+            padding: 10px 14px;
+            border-radius: 10px;
+            color: #081224;
+            font-weight: 700;
+            text-decoration: none
+        }
+
+        /* Hero */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 28px;
+            align-items: center;
+            margin-top: 10px
+        }
+
+        .hero-card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+            padding: 28px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(2, 6, 23, 0.6)
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            font-weight: 700;
+            letter-spacing: 1px
+        }
+
+        .hero h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin: 8px 0 12px
+        }
+
+        .lead {
+            color: var(--muted);
+            margin-bottom: 18px
+        }
+
+        .features {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .pill {
+            background: var(--glass);
+            padding: 8px 12px;
+            border-radius: 999px;
+            color: var(--muted);
+            font-weight: 600;
+            font-size: 13px
+        }
+
+        /* Zodiac grid */
+        .zodiac-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
+            margin-top: 18px
+        }
+
+        .z-card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+            padding: 12px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px
+        }
+
+        .z-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 10px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+            display: grid;
+            place-items: center
+        }
+
+        .z-name {
+            font-weight: 700
+        }
+
+        .z-dates {
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        /* Right column: horoscope panel */
+        .panel {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+            padding: 18px;
+            border-radius: 12px
+        }
+
+        .today {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .sign-select {
+            padding: 10px;
+            border-radius: 10px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            min-width: 160px;
+            color: inherit
+        }
+
+        .btn {
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: var(--accent);
+            color: #081224;
+            font-weight: 700;
+            border: none
+        }
+
+        .horoscope {
+            margin-top: 12px;
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        /* Compatibility form */
+        .compat {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px
+        }
+
+        .input {
+            padding: 10px;
+            border-radius: 10px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            min-width: 0;
+            color: inherit
+        }
+
+        /* CTA strip */
+        .strip {
+            margin-top: 28px;
+            padding: 18px;
+            border-radius: 12px;
+            background: linear-gradient(90deg, rgba(155, 124, 255, 0.08), rgba(255, 184, 107, 0.03));
+            display: flex;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 32px;
+            padding: 22px 0;
+            color: var(--muted);
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        /* Responsive */
+        @media (max-width:880px) {
+            .hero {
+                grid-template-columns: 1fr
+            }
+
+            .panel {
+                order: 2
+            }
+
+            .hero-card {
+                order: 1
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="brand">
+                <div class="logo" aria-hidden>
+                    <!-- simple star + crescent icon -->
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2c.5 0 .99.03 1.47.09a7 7 0 1 0 8.44 8.44A9 9 0 1 1 12 2z" fill="white"
+                            opacity="0.95" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="brand-title">Celestia</h1>
+                    <div style="font-size:12px;color:var(--muted)">Personal horoscopes • Compatibility • Insights</div>
+                </div>
+            </div>
+            <nav class="nav">
+                <a href="#features">Features</a>
+                <a href="#zodiac">Zodiac</a>
+                <a href="#compat">Compatibility</a>
+                <a class="cta" href="#signup">Get Daily</a>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <div class="hero-card">
+                <div class="eyebrow">DISCOVER YOUR STARS</div>
+                <h2>Daily guidance tuned to your zodiac — simple, kind, accurate.</h2>
+                <p class="lead">Short horoscopes, compatibility checks and moon-phase insights. No mystic jargon — just
+                    useful, beautifully presented astrology.</p>
+
+                <div class="features">
+                    <div class="pill">Daily Horoscopes</div>
+                    <div class="pill">Love & Compatibility</div>
+                    <div class="pill">Birth Chart Basics</div>
+                    <div class="pill">Moon Phases</div>
+                </div>
+
+                <div class="zodiac-grid" id="zodiac" style="margin-top:18px">
+                    <!-- Example 6 signs; include all 12 easily -->
+                    <div class="z-card">
+                        <div class="z-icon">♈</div>
+                        <div class="z-name">Aries</div>
+                        <div class="z-dates">Mar 21 — Apr 19</div>
+                    </div>
+                    <div class="z-card">
+                        <div class="z-icon">♉</div>
+                        <div class="z-name">Taurus</div>
+                        <div class="z-dates">Apr 20 — May 20</div>
+                    </div>
+                    <div class="z-card">
+                        <div class="z-icon">♊</div>
+                        <div class="z-name">Gemini</div>
+                        <div class="z-dates">May 21 — Jun 20</div>
+                    </div>
+                    <div class="z-card">
+                        <div class="z-icon">♋</div>
+                        <div class="z-name">Cancer</div>
+                        <div class="z-dates">Jun 21 — Jul 22</div>
+                    </div>
+                    <div class="z-card">
+                        <div class="z-icon">♌</div>
+                        <div class="z-name">Leo</div>
+                        <div class="z-dates">Jul 23 — Aug 22</div>
+                    </div>
+                    <div class="z-card">
+                        <div class="z-icon">♍</div>
+                        <div class="z-name">Virgo</div>
+                        <div class="z-dates">Aug 23 — Sep 22</div>
+                    </div>
+                </div>
+
+                <div class="strip">
+                    <div>
+                        <div style="font-weight:700">Want a quick reading?</div>
+                        <div style="font-size:13px;color:var(--muted)">Get a 3-day forecast tailored to your sign.</div>
+                    </div>
+                    <div>
+                        <a class="btn" href="#signup">Start Free</a>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="panel">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                    <div style="font-weight:800">Today's Horoscope</div>
+                    <div style="font-size:12px;color:var(--muted)">Nov 12, 2025</div>
+                </div>
+
+                <div class="today" style="margin-top:12px">
+                    <select class="sign-select" aria-label="Choose sign">
+                        <option>Aries</option>
+                        <option>Taurus</option>
+                        <option>Gemini</option>
+                        <option>Cancer</option>
+                        <option>Leo</option>
+                        <option>Virgo</option>
+                        <option>Libra</option>
+                        <option>Scorpio</option>
+                        <option>Sagittarius</option>
+                        <option>Capricorn</option>
+                        <option>Aquarius</option>
+                        <option>Pisces</option>
+                    </select>
+                    <button class="btn">Read</button>
+                </div>
+
+                <p class="horoscope">You're being invited to slow down and savour small wins. If some choice feels
+                    sudden today, give yourself permission to step back and gather more information before acting.</p>
+
+                <div style="margin-top:14px;font-weight:700">Compatibility</div>
+                <div class="compat">
+                    <input class="input" placeholder="Your sign" value="Aries">
+                    <input class="input" placeholder="Partner's sign" value="Libra">
+                    <button class="btn">Check</button>
+                </div>
+
+                <div style="margin-top:12px;font-size:13px;color:var(--muted)">Quick tips: Moon in Gemini — great day
+                    for talks. Avoid financial risk from 3–5pm.</div>
+
+            </aside>
+        </section>
+
+        <section id="features" style="margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:18px">
+            <div class="hero-card">
+                <h3 style="margin-top:0">What we offer</h3>
+                <ul style="color:var(--muted);padding-left:18px">
+                    <li>Short, practical horoscopes every morning</li>
+                    <li>Compatibility snapshots with actionable advice</li>
+                    <li>Birth-chart primer: sun, moon, rising explained simply</li>
+                    <li>Moon phase calendar and ritual ideas</li>
+                </ul>
+            </div>
+            <div class="hero-card">
+                <h3 style="margin-top:0">Personalize</h3>
+                <p style="color:var(--muted)">Sign up for daily emails, save favorite readings, and track your mood
+                    alongside moon phases. No spam — unsubscribe any time.</p>
+                <div style="margin-top:10px">
+                    <a class="btn" href="#signup">Create account</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="signup" style="margin-top:28px" class="hero-card">
+            <h3 style="margin-top:0">Get Daily Guidance</h3>
+            <form style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+                <input class="input" placeholder="Your email" type="email" required style="flex:1">
+                <input class="input" placeholder="Birthdate (optional)" style="width:160px">
+                <button class="btn">Subscribe</button>
+            </form>
+            <div style="margin-top:8px;color:var(--muted);font-size:13px">We use your birthdate to improve
+                personalization. No birthdate required for daily horoscopes.</div>
+        </section>
+
+        <footer>
+            <div>© 2025 Celestia • Built with care</div>
+            <div style="font-size:13px">Terms • Privacy</div>
+        </footer>
+    </div>
+</body>
+
+</html>
